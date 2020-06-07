@@ -31,7 +31,7 @@ Open `ncmpcpp_cover_art.sh` and adjust the settings at the top of the script to 
 | `reserved_cols_in_percent` | If set to `"false"`, `reserved_playlist_cols` will be measured in *characters*, if set to `"true"`, it will be measured in *percent of window width* |
 | `force_square="false"` | If set to `"false"`, cover art will be cropped horizontally when encroaching on `reserved_playlist_cols`; if set to `"true"`, it will downsize proportionally |
 | `square_alignment` | Specifies the vertical alignment of the cover art if downsized by `force_square`. Can be `"top"`, `"center"` or "`bottom`". |
-| left_aligned | If set to `"true"`, the album art will be left-aligned. This requires ncmpcpp config tweaks, see [Left-aligned album art](https://github.com/alnj/ncmpcpp-ueberzug/wiki/Setup#left-aligned-art) |
+| left_aligned | If set to `"true"`, the album art will be left-aligned. This requires ncmpcpp config tweaks, see [Left-aligned album art](https://github.com/alnj/ncmpcpp-ueberzug/wiki/Setup#left-aligned-album-art) |
 
 
 Set `padding-top` and `padding-bottom` in accordance with the UI elements you have enabled.
