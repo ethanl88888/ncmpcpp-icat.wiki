@@ -1,5 +1,3 @@
-# Setup
-
 ## Obtaining the files
 
 Install [ueberzug](https://github.com/seebye/ueberzug). If you already have python and pip:
