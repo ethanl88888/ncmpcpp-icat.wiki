@@ -59,7 +59,7 @@ song_list_format = "$6{%a »$4 %t$/r$R}|{%f}"
 
 ### Columns display mode
 
-If you use the default [ncmpcpp columns mode](img/https://github.com/alnj/ncmpcpp-ueberzug/blob/master/img/ueberzug_columns_mode.gif), make sure that your columns' total width in `~/.ncmpcpp/config` is inferior to 100% and that the last column is song length `{l}`. In this example, the total is `(25)` + `(35)` + `(5)` = 65%.
+If you use the default [ncmpcpp columns mode](img/https://github.com/alnj/ncmpcpp-ueberzug/blob/master/img/ueberzug_columns_mode.gif), make sure that your columns' total width in `~/.ncmpcpp/config` is significantly inferior to 100% and that the last column is song length `{l}`. In this example, the total is `(25)` + `(35)` + `(5)` = 65%.
 
 ```toml
 playlist_display_mode = "columns"
