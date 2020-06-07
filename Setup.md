@@ -74,13 +74,13 @@ song_columns_list_format = "(25)[6]{a} (35)[4]{t} (5)[2]{l}"
 reserved_playlist_cols=75
 reserved_cols_in_percent="true"
 ```
-### Left-aligned art
+## Left-aligned art
 
 In order to display album art on the left side, we need to get crafty. Start by setting `left_aligned` to `"true"` in `ncmpcpp_cover_art`. You may now also specify a `padding_left` value. Now set `max_width` to about 30. `max_width` automatically becomes a *percent* value when left-aligned.
 
 The hack is now to create a 30%-sized, empty ncmpcpp split on the left side such that alignment remains consistent at any size and that every menu remains usable. This is achieved by including the following in `~/.ncmpcpp/config`:
 
-```toml
+```ini
 visualizer_look = "  "           # First we make the visualizer invisible
 startup_screen = visualizer      # Next we make the left pane open on the empty visualizer
 startup_slave_screen = playlist  # The right pane is the usual playlist view
