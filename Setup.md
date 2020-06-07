@@ -32,26 +32,26 @@ Open `ncmpcpp_cover_art.sh` and adjust the settings at the top of the script to 
 | `force_square="false"` | If set to `"false"`, cover art will be cropped horizontally when encroaching on `reserved_playlist_cols`; if set to `"true"`, it will downsize proportionally |
 | `square_alignment="top"` | Specifies the vertical alignment of the cover art if downsized by `force_square`. Can be `"top"`, `"center"` or "`bottom`". |
 
-`reserved_playlist_cols` is the number of columns you want to protect from the cover image such that it will not be covered by it. [The cover image will be truncated so as not to cover that area](https://github.com/alnj/ncmpcpp-ueberzug/blob/master/img/truncate_reserved_cols.gif).
-
-## Formatting the ncmpcpp songlist
-
-![ncmpcpp-ueberzug settings](https://github.com/alnj/ncmpcpp-ueberzug/blob/master/img/settings_explained.png)
 
 Set `padding-top` and `padding-bottom` in accordance with the UI elements you have enabled.
 
+`reserved_playlist_cols` is the number of columns you want to protect from the cover image such that it will not be covered by it. [The cover image will be truncated so as not to cover that area](https://github.com/alnj/ncmpcpp-ueberzug/blob/master/img/truncate_reserved_cols.gif).
+
+![ncmpcpp-ueberzug settings](https://github.com/alnj/ncmpcpp-ueberzug/blob/master/img/settings_explained.png)
+
+## Formatting the ncmpcpp songlist
+
 ### Classic display mode
 
-Use no right-aligned element, or only song length. Set `padding-right` to at least `4` if you use right-aligned song length.
+Use no right-aligned element, or only song length. Set `padding-right` to at least `4` if you use right-aligned song length. Example `~/.ncmpcpp/config`:
 ```toml
 playlist_display_mode = "classic"
 # Example playlist formatting with no right-aligned element.
-song_list_format = "$6{%a »$4 %t$/r$R}|{%f}"
 # Tips:
 # - $/r stops color-reversing at that point for currently-selected item.
 # - |{%f} falls back to displaying file-name if tags are not found.
 # More info: https://github.com/ncmpcpp/ncmpcpp/blob/master/doc/config#L124
-
+song_list_format = "$6{%a »$4 %t$/r$R}|{%f}"
 
 # Alternative with only song length right-aligned
 # song_list_format = "$6{%a »$4 %t $R$l}|{%f}"
@@ -59,7 +59,7 @@ song_list_format = "$6{%a »$4 %t$/r$R}|{%f}"
 
 ### Columns display mode
 
-If you use the default [ncmpcpp columns mode](img/https://github.com/alnj/ncmpcpp-ueberzug/blob/master/img/ueberzug_columns_mode.gif), make sure that your columns' total width in `~/.ncmpcpp/config` is significantly inferior to 100% and that the last column is song length `{l}`. In this example, the total is `(25)` + `(35)` + `(5)` = 65%.
+If you use the default [ncmpcpp columns mode](img/https://github.com/alnj/ncmpcpp-ueberzug/blob/master/img/ueberzug_columns_mode.gif), make sure the columns' total width in `~/.ncmpcpp/config` is significantly inferior to 100% and that the last column is song length `{l}`. In this example, the total is `(25)` + `(35)` + `(5)` = 65%.
 
 ```toml
 playlist_display_mode = "columns"
