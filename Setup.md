@@ -77,7 +77,7 @@ reserved_cols_in_percent="true"
 ```
 ## Left-aligned art
 
-In order to display album art on the left side, we need to get crafty. Start by setting `left_aligned` to `"true"` in `ncmpcpp_cover_art`. You may now also specify a `padding_left` value. Now set `max_width` to about 30. `max_width` automatically becomes a *percent* value when left-aligned.
+If you wish to display album art on the left side, we need to be crafty. Start by setting `left_aligned` to `"true"` in `ncmpcpp_cover_art`. You may now also specify a `padding_left` value. Now set `max_width` to about 30. `max_width` automatically becomes a *percent* value when left-aligned.
 
 The hack is now to create a 30%-sized, empty ncmpcpp split on the left side such that alignment remains consistent at any size and that every menu remains usable. This is achieved by including the following in `~/.ncmpcpp/config`:
 
