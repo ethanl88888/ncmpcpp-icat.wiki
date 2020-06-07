@@ -40,7 +40,9 @@ Set `padding-top` and `padding-bottom` in accordance with the UI elements you ha
 
 ![ncmpcpp-ueberzug settings](https://github.com/alnj/ncmpcpp-ueberzug/blob/master/img/settings_explained.png)
 
-## Formatting the ncmpcpp songlist
+## Right-aligned album art
+
+For the default right-aligned art, we need to do some formatting work on the ncmpcpp songlist.
 
 ### Classic display mode
 
