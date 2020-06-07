@@ -75,7 +75,7 @@ reserved_playlist_cols=75
 reserved_cols_in_percent="true"
 ```
 
-##Initial Home page Running `ncmpcpp-ueberzug`
+## Initial Home page Running `ncmpcpp-ueberzug`
 
 Simply run `ncmpcpp-ueberzug` to open ncmpcpp with album art enabled.
 ```
