@@ -1,23 +1,36 @@
 ## Obtaining the files
 
-Install [ueberzug](https://github.com/seebye/ueberzug). If you already have python and pip:
+Install [kitty](https://github.com/kovidgoyal/kitty) with your package manager:
 
 ```
-$ sudo pip3 install ueberzug
+# Arch Linux
+$ sudo pacman -S kitty
+
+# Ubuntu/Debian
+$ sudo apt install kitty
+
+# Fedora
+$ sudo dnf install kitty
 ```
 
-Clone the repository into your ncmpcpp config folder and make `ncmpcpp-ueberzug` and `ncmpcpp_cover_art.sh` executable: 
+If you are running on Wayland, set the following environment variable:
+
+```
+KITTY_ENABLE_WAYLAND=1
+```
+
+Clone the repository into your ncmpcpp config folder and make `ncmpcpp-icat` and `ncmpcpp_cover_art.sh` executable: 
 ```
 $ cd ~/.ncmpcpp
-$ git clone https://github.com/alnj/ncmpcpp-ueberzug.git
-$ cd ncmpcpp-ueberzug
-$ chmod +x ncmpcpp-ueberzug ncmpcpp_cover_art.sh
+$ git clone https://github.com/ethanl88888/ncmpcpp-icat.git
+$ cd ncmpcpp-icat
+$ chmod +x ncmpcpp-icat ncmpcpp_cover_art.sh
 ```
 
 ## Configuration
 Open your ncmpcpp config at `~/.ncmpcpp/config` and add this line: 
 ```toml
-execute_on_song_change="~/.ncmpcpp/ncmpcpp-ueberzug/ncmpcpp_cover_art.sh"
+execute_on_song_change="~/.ncmpcpp/ncmpcpp-icat/ncmpcpp_cover_art.sh"
 ```
 
 Open `ncmpcpp_cover_art.sh` and adjust the settings at the top of the script to suit to your setup:
@@ -31,14 +44,14 @@ Open `ncmpcpp_cover_art.sh` and adjust the settings at the top of the script to 
 | `reserved_cols_in_percent` | If set to `"false"`, `reserved_playlist_cols` will be measured in *characters*, if set to `"true"`, it will be measured in *percent of window width* |
 | `force_square="false"` | If set to `"false"`, cover art will be cropped horizontally when encroaching on `reserved_playlist_cols`; if set to `"true"`, it will downsize proportionally |
 | `square_alignment` | Specifies the vertical alignment of the cover art if downsized by `force_square`. Can be `"top"`, `"center"` or "`bottom`". |
-| left_aligned | If set to `"true"`, the album art will be left-aligned. This requires ncmpcpp config tweaks, see [Left-aligned album art](https://github.com/alnj/ncmpcpp-ueberzug/wiki/Setup#left-aligned-album-art) |
+| `left_aligned` | If set to `"true"`, the album art will be left-aligned. This requires ncmpcpp config tweaks, see [Left-aligned album art](https://github.com/ethanl88888/ncmpcpp-icat/wiki/Setup#left-aligned-album-art) |
 
 
 Set `padding-top` and `padding-bottom` in accordance with the UI elements you have enabled.
 
-`reserved_playlist_cols` is the number of columns you want to protect from the cover image such that it will not be covered by it. [The cover image will be truncated so as not to cover that area](https://github.com/alnj/ncmpcpp-ueberzug/blob/master/img/truncate_reserved_cols.gif).
+`reserved_playlist_cols` is the number of columns you want to protect from the cover image such that it will not be covered by it. [The cover image will be truncated so as not to cover that area](https://github.com/ethanl88888/ncmpcpp-icat/blob/master/img/truncate_reserved_cols.gif).
 
-![ncmpcpp-ueberzug settings](https://github.com/alnj/ncmpcpp-ueberzug/blob/master/img/settings_explained.png)
+![ncmpcpp-icat settings](https://github.com/ethanl88888/ncmpcpp-icat/blob/master/img/settings_explained.png)
 
 ## Right-aligned album art
 
@@ -62,7 +75,7 @@ song_list_format = "$6{%a »$4 %t$/r$R}|{%f}"
 
 ### Columns display mode
 
-If you use the default [ncmpcpp columns mode](img/https://github.com/alnj/ncmpcpp-ueberzug/blob/master/img/ueberzug_columns_mode.gif), make sure the columns' total width in `~/.ncmpcpp/config` is significantly inferior to 100% and that the last column is song length `{l}`. In this example, the total is `(25)` + `(35)` + `(5)` = 65%.
+If you use the default [ncmpcpp columns mode](img/https://github.com/ethanl88888/ncmpcpp-icat/blob/master/img/ueberzug_columns_mode.gif), make sure the columns' total width in `~/.ncmpcpp/config` is significantly inferior to 100% and that the last column is song length `{l}`. In this example, the total is `(25)` + `(35)` + `(5)` = 65%.
 
 ```toml
 playlist_display_mode = "columns"
@@ -91,14 +104,14 @@ startup_slave_screen_focus = yes # We focus the right pane on ncmpcpp startup
 locked_screen_width_part = 30    # We make the empty pane occupy 30% width, just like the cover art
 ```
 
-## Running `ncmpcpp-ueberzug`
+## Running `ncmpcpp-icat`
 
-Simply run `ncmpcpp-ueberzug` to open ncmpcpp with album art enabled.
+Simply run `ncmpcpp-icat` to open ncmpcpp with album art enabled.
 ```
-$ ~/.ncmpcpp/ncmpcpp-ueberzug/ncmpcpp-ueberzug
+$ ~/.ncmpcpp/ncmpcpp-icat/ncmpcpp-icat
 ``` 
 You may move or symlink it somewhere in your $PATH such that using its full path is unneeded. For example:
 ```
-$ ln -s ~/.ncmpcpp/ncmpcpp-ueberzug/ncmpcpp-ueberzug ~/.local/bin/
-$ ncmpcpp-ueberzug
+$ ln -s ~/.ncmpcpp/ncmpcpp-icat/ncmpcpp-icat ~/.local/bin/
+$ ncmpcpp-icat
 ```
